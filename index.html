@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>🔥 Ofertas Relâmpago - Mercado Livre</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #0a0a2e 0%, #1a1a4e 30%, #0d0d35 60%, #12122a 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 20px 14px 40px;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Partículas de fundo animadas */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255, 241, 89, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(52, 131, 250, 0.10) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255, 80, 120, 0.06) 0%, transparent 60%);
+            animation: bgPulse 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgPulse {
+            0% {
+                opacity: 0.6;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 440px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 22px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header chamativo */
+        .header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            margin-bottom: 4px;
+            position: relative;
+        }
+
+        .logo-badge {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(145deg, #fff159, #ffe44d);
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow:
+                0 12px 32px rgba(255, 241, 89, 0.35),
+                0 0 60px rgba(255, 241, 89, 0.2),
+                inset 0 -3px 6px rgba(0, 0, 0, 0.1);
+            animation: floatLogo 3s ease-in-out infinite;
+        }
+
+        @keyframes floatLogo {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .logo-badge::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 32px;
+            background: linear-gradient(135deg, #fff159, #ff6b6b, #3483fa, #fff159);
+            background-size: 300% 300%;
+            animation: borderGlow 4s ease infinite;
+            z-index: -1;
+            opacity: 0.7;
+        }
+
+        @keyframes borderGlow {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .logo-icon {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 44px;
+            height: 44px;
+        }
+
+        .app-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: #ffffff;
+            text-align: center;
+            letter-spacing: -0.5px;
+            text-shadow: 0 0 30px rgba(255, 241, 89, 0.5);
+            line-height: 1.1;
+        }
+
+        .app-title .highlight {
+            background: linear-gradient(135deg, #fff159, #ffb800);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 12px rgba(255, 200, 0, 0.6));
+        }
+
+        .app-subtitle {
+            font-size: 14px;
+            color: #c0c0e0;
+            text-align: center;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 8px 20px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            letter-spacing: 0.3px;
+        }
+
+        .pulse-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #4eff4e;
+            border-radius: 50%;
+            margin-right: 6px;
+            animation: pulseDot 1.5s ease-in-out infinite;
+            box-shadow: 0 0 12px #4eff4e;
+        }
+
+        @keyframes pulseDot {
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.4;
+                transform: scale(1.8);
+            }
+        }
+
+        /* Grid de ofertas */
+        .offers-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .offer-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 22px;
+            padding: 20px 14px 18px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            border: 1.5px solid rgba(255, 255, 255, 0.10);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .offer-card:nth-child(1) {
+            animation-delay: 0.05s;
+        }
+        .offer-card:nth-child(2) {
+            animation-delay: 0.10s;
+        }
+        .offer-card:nth-child(3) {
+            animation-delay: 0.15s;
+        }
+        .offer-card:nth-child(4) {
+            animation-delay: 0.20s;
+        }
+        .offer-card:nth-child(5) {
+            animation-delay: 0.25s;
+        }
+        .offer-card:nth-child(6) {
+            animation-delay: 0.30s;
+        }
+        .offer-card:nth-child(7) {
+            animation-delay: 0.35s;
+        }
+        .offer-card:nth-child(8) {
+            animation-delay: 0.40s;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Efeito hover/ativo */
+        .offer-card:active {
+            transform: scale(0.94);
+            border-color: #fff159;
+            box-shadow: 0 4px 20px rgba(255, 241, 89, 0.35), 0 0 50px rgba(255, 241, 89, 0.15);
+            background: rgba(255, 255, 255, 0.10);
+            transition: all 0.15s ease;
+        }
+
+        /* Brilho superior */
+        .offer-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .offer-card:active::before {
+            opacity: 1;
+        }
+
+        /* Badge de desconto */
+        .badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 14px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 14px rgba(255, 65, 108, 0.4);
+            animation: badgeShine 2s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        @keyframes badgeShine {
+            0%,
+            100% {
+                box-shadow: 0 4px 14px rgba(255, 65, 108, 0.4);
+            }
+            50% {
+                box-shadow: 0 4px 24px rgba(255, 65, 108, 0.7), 0 0 40px rgba(255, 65, 108, 0.3);
+            }
+        }
+
+        .offer-icon-wrapper {
+            width: 56px;
+            height: 56px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Cores variadas para ícones */
+        .icon-yellow {
+            background: linear-gradient(135deg, #fff159, #ffc107);
+            box-shadow: 0 6px 20px rgba(255, 193, 7, 0.4);
+        }
+        .icon-blue {
+            background: linear-gradient(135deg, #3483fa, #2968c8);
+            box-shadow: 0 6px 20px rgba(52, 131, 250, 0.4);
+        }
+        .icon-green {
+            background: linear-gradient(135deg, #00c853, #00a844);
+            box-shadow: 0 6px 20px rgba(0, 200, 83, 0.4);
+        }
+        .icon-purple {
+            background: linear-gradient(135deg, #a855f7, #7c3aed);
+            box-shadow: 0 6px 20px rgba(168, 85, 247, 0.4);
+        }
+        .icon-orange {
+            background: linear-gradient(135deg, #ff9100, #e07b00);
+            box-shadow: 0 6px 20px rgba(255, 145, 0, 0.4);
+        }
+        .icon-pink {
+            background: linear-gradient(135deg, #ff4081, #e0306b);
+            box-shadow: 0 6px 20px rgba(255, 64, 129, 0.4);
+        }
+        .icon-teal {
+            background: linear-gradient(135deg, #00bfa5, #009688);
+            box-shadow: 0 6px 20px rgba(0, 191, 165, 0.4);
+        }
+        .icon-red {
+            background: linear-gradient(135deg, #ff5252, #d32f2f);
+            box-shadow: 0 6px 20px rgba(255, 82, 82, 0.4);
+        }
+
+        .offer-icon-wrapper svg {
+            width: 26px;
+            height: 26px;
+            fill: #fff;
+        }
+
+        .offer-info {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            z-index: 1;
+        }
+
+        .offer-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #fff159;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .offer-title-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .offer-link-hint {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.5);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 120px;
+            margin: 0 auto;
+        }
+
+        .tap-indicator {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.6);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 2px;
+            z-index: 1;
+        }
+
+        .tap-indicator svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        /* Footer */
+        .footer-note {
+            margin-top: 6px;
+            font-size: 13px;
+            color: #a0a0c0;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-note span {
+            font-weight: 700;
+            color: #fff159;
+        }
+
+        .sparkle {
+            display: inline-block;
+            animation: sparkle 1.5s ease-in-out infinite;
+        }
+
+        .sparkle:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        @keyframes sparkle {
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.3);
+            }
+        }
+
+        /* Responsivo: uma coluna em telas muito estreitas */
+        @media (max-width: 340px) {
+            .offers-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .offer-card {
+                flex-direction: row;
+                text-align: left;
+                padding: 16px 18px;
+                gap: 14px;
+            }
+            .offer-info {
+                align-items: flex-start;
+            }
+            .badge {
+                top: 8px;
+                right: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Cabeçalho -->
+        <div class="header">
+            <div class="logo-badge">
+                <div class="logo-icon">
+                    <!-- Ícone de raio/bolsa -->
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z" fill="#333" stroke="#333" stroke-width="0.5" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+            <h1 class="app-title">
+                <span class="highlight">Super Ofertas</span>
+            </h1>
+            <p class="app-subtitle">
+                <span class="pulse-dot"></span> Toque para ver no Mercado Livre
+            </p>
+        </div>
+
+        <!-- Grid de ofertas - 8 cards -->
+        <div class="offers-grid">
+            <!-- Card 1 -->
+            <a href="https://meli.la/2HaZmYU" target="_blank" rel="noopener noreferrer" class="offer-card">
+                <span class="badge">🔥 TOP</span>
+                <div class="offer-icon-wrapper icon-yellow">
+                    <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                </div>
+                <div class="offer-info">
+                    <span class="offer-label">Oferta 1</span>
+                    <span class="offer-title-text">Produto Exclusivo</span>
+                    <span class="offer-link-hint">meli.la/2HaZmYU</span>
+                </div>
+                <div class="tap-indicator">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    Toque
+                </div>
+            </a>
+
+            <!-- Card 2 -->
+            <a href="https://meli.la/1tUqY3H" target="_blank" rel="noopener noreferrer" class="offer-card">
+                <span class="badge">⚡ IMPERDÍVEL</span>
+                <div class="offer-icon-wrapper icon-blue">
+                    <svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-2 .89-2 2v11c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zM10 4h4v2h-4V4zm10 15H4V8h16v11z"/></svg>
+                </div>
+                <div class="offer-info">
+                    <span class="offer-label">Oferta 2</span>
+                    <span class="offer-title-text">Caixa Surpresa</span>
+                    <span class="offer-link-hint">meli.la/1tUqY3H</span>
+                </div>
+                <div class="tap-indicator">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    Toque
+                </div>
+            </a>
+
+            <!-- Card 3 -->
+            <a href="https://meli.la/1cxFyYG" target="_blank" rel="noopener noreferrer" class="offer-card">
+                <span class="badge">💎 PREMIUM</span>
+                <div class="offer-icon-wrapper icon-green">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.22.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                </div>
+                <div class="offer-info">
+                    <span class="offer-label">Oferta 3</span>
+                    <span class="offer-title-text">Escolha Premium</span>
+                    <span class="offer-link-hint">meli.la/1cxFyYG</span>
+                </div>
+                <div class="tap-indicator">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    Toque
+                </div>
+            </a>
+
+            <!-- Card 4 -->
+            <a href="https://meli.la/1qNMzFr" target="_blank" rel="noopener noreferrer" class="offer-card">
+                <span class="badge">🎯 EXCLUSIVO</span>
+                <div class="offer-icon-wrapper icon-purple">
+                    <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.54 4.92.42-3.73 3.23L16.23 18z"/></svg>
+                </div>
+                <div class="offer-info">
+                    <span class="offer-label">Oferta 4</span>
+                    <span class="offer-title-text">Mais Vendido</span>
+                    <span class="offer-link-hint">meli.la/1qNMzFr</span>
+                </div>
+                <div class="tap-indicator">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    Toque
+                </div>
+            </a>
+
+            <!-- Card 5 - NOVO -->
+            <a href="https://meli.la/24NX2Pa" target="_blank" rel="noopener noreferrer" class="offer-card">
+                <span class="badge">🆕 LANÇAMENTO</span>
+                <div class="offer-icon-wrapper icon-orange">
+                    <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l4.59-4.58L18 11l-6 6z"/></svg>
+                </div>
+                <div class="offer-info">
+                    <span class="offer-label">Oferta 5</span>
+                    <span class="offer-title-text">Novidade Quente</span>
+                    <span class="offer-link-hint">meli.la/24NX2Pa</span>
+                </div>
+                <div class="tap-indicator">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    Toque
+                </div>
+            </a>
+
+            <!-- Card 6 - NOVO -->
+            <a href="https://meli.la/1seUxUR" target="_blank" rel="noopener noreferrer" class="offer-card">
+                <span class="badge">💰 DESCONTO</span>
+                <div class="offer-icon-wrapper icon-pink">
+                    <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+                </div>
+                <div class="offer-info">
+                    <span class="offer-label">Oferta 6</span>
+                    <span class="offer-title-text">Preço Baixo</span>
+                    <span class="offer-link-hint">meli.la/1seUxUR</span>
+                </div>
+                <div class="tap-indicator">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    Toque
+                </div>
+            </a>
+
+            <!-- Card 7 - NOVO -->
+            <a href="https://meli.la/1JFfo4x" target="_blank" rel="noopener noreferrer" class="offer-card">
+                <span class="badge">🌟 DESTAQUE</span>
+                <div class="offer-icon-wrapper icon-teal">
+                    <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <div class="offer-info">
+                    <span class="offer-label">Oferta 7</span>
+                    <span class="offer-title-text">Escolha do Dia</span>
+                    <span class="offer-link-hint">meli.la/1JFfo4x</span>
+                </div>
+                <div class="tap-indicator">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    Toque
+                </div>
+            </a>
+
+            <!-- Card 8 - NOVO -->
+            <a href="https://meli.la/2Btk7b6" target="_blank" rel="noopener noreferrer" class="offer-card">
+                <span class="badge">🏆 CAMPEÃO</span>
+                <div class="offer-icon-wrapper icon-red">
+                    <svg viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>
+                </div>
+                <div class="offer-info">
+                    <span class="offer-label">Oferta 8</span>
+                    <span class="offer-title-text">Top dos Tops</span>
+                    <span class="offer-link-hint">meli.la/2Btk7b6</span>
+                </div>
+                <div class="tap-indicator">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    Toque
+                </div>
+            </a>
+        </div>
+
+        <p class="footer-note">
+            <span class="sparkle">✨</span> Links seguros do <span>Mercado Livre</span> • Abre no navegador ou app <span class="sparkle">✨</span>
+        </p>
+    </div>
+</body>
+</html>
